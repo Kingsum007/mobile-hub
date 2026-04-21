@@ -35,6 +35,7 @@ export default function MobileDetailPage() {
               className="phone-photo"
               loading="eager"
               decoding="async"
+              sizes="(max-width: 980px) 94vw, 42vw"
             />
           </div>
           <div>

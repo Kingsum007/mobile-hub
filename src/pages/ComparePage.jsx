@@ -1,6 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { clearCompare } from '../features/mobiles/mobilesSlice'
 import Seo from '../seo/Seo'
+import RevealOnScroll from '../components/common/RevealOnScroll'
+
+const MotionArticle = motion.article
 
 const tableFields = [
   ['Brand', 'brand'],
@@ -53,7 +58,7 @@ export default function ComparePage() {
         description="Side-by-side comparison of iPhone and Samsung mobiles with key specs and pricing in Mobile Hub."
         path="/compare"
       />
-      <section className="container section-space">
+      <RevealOnScroll className="container section-space" delay={0.06}>
         <div className="section-headline split-headline">
           <div>
             <h1>Compare board</h1>
@@ -65,13 +70,32 @@ export default function ComparePage() {
         </div>
 
         {selected.length === 0 ? (
-          <p className="empty-state">No phones selected for comparison yet.</p>
+          <div className="empty-state empty-state-action">
+            <p>No phones selected for comparison yet.</p>
+            <Link to="/catalog" className="btn btn-primary">
+              Pick phones to compare
+            </Link>
+          </div>
         ) : (
           <div className="compare-layout">
             <section className="compare-cards" aria-label="Selected mobiles overview cards">
-              {selected.map((mobile) => (
-                <article key={mobile.id} className="compare-card">
-                  <img src={mobile.image} alt={mobile.imageAlt} loading="lazy" decoding="async" />
+              {selected.map((mobile, index) => (
+                <MotionArticle
+                  key={mobile.id}
+                  className="compare-card"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.38, delay: index * 0.06 }}
+                >
+                  <img
+                    src={mobile.image}
+                    alt={mobile.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 980px) 94vw, 46vw"
+                  />
+
                   <div>
                     <p className="mobile-brand">{mobile.brand}</p>
                     <h3>{mobile.name}</h3>
@@ -82,7 +106,7 @@ export default function ComparePage() {
                     {winners.score.includes(mobile.id) && <span>Top score</span>}
                     {winners.refreshRate.includes(mobile.id) && <span>Best refresh</span>}
                   </div>
-                </article>
+                </MotionArticle>
               ))}
             </section>
 
@@ -136,7 +160,7 @@ export default function ComparePage() {
             </div>
           </div>
         )}
-      </section>
+      </RevealOnScroll>
     </>
   )
 }

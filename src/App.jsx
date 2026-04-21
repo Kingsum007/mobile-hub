@@ -1,12 +1,14 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Header from './components/layout/Header'
-import HomePage from './pages/HomePage'
-import CatalogPage from './pages/CatalogPage'
-import MobileDetailPage from './pages/MobileDetailPage'
-import FavoritesPage from './pages/FavoritesPage'
-import ComparePage from './pages/ComparePage'
-import NotFoundPage from './pages/NotFoundPage'
 import Footer from './components/layout/Footer'
+
+const HomePage = lazy(() => import('./pages/HomePage'))
+const CatalogPage = lazy(() => import('./pages/CatalogPage'))
+const MobileDetailPage = lazy(() => import('./pages/MobileDetailPage'))
+const FavoritesPage = lazy(() => import('./pages/FavoritesPage'))
+const ComparePage = lazy(() => import('./pages/ComparePage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 function App() {
   return (
@@ -14,15 +16,17 @@ function App() {
       <div className="app-shell">
         <Header />
         <main className="app-content">
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/catalog" element={<CatalogPage />} />
-            <Route path="/mobiles/:slug" element={<MobileDetailPage />} />
-            <Route path="/favorites" element={<FavoritesPage />} />
-            <Route path="/compare" element={<ComparePage />} />
-            <Route path="/home" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <Suspense fallback={<div className="route-loading">Loading experience...</div>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/catalog" element={<CatalogPage />} />
+              <Route path="/mobiles/:slug" element={<MobileDetailPage />} />
+              <Route path="/favorites" element={<FavoritesPage />} />
+              <Route path="/compare" element={<ComparePage />} />
+              <Route path="/home" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
         </main>
         <Footer />
       </div>

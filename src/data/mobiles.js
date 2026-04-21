@@ -16,7 +16,7 @@ export const mobilesCatalog = [
     tagline: 'Flagship titanium design with elite camera controls.',
     tone: 'cool',
     image:
-      'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Apple iPhone device in hand with modern metallic finish',
   },
   {
@@ -36,7 +36,7 @@ export const mobilesCatalog = [
     tagline: 'Balanced performance with dependable all-day battery.',
     tone: 'sun',
     image:
-      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Apple iPhone on minimal desk setup',
   },
   {
@@ -56,7 +56,7 @@ export const mobilesCatalog = [
     tagline: 'Compact and capable with budget-conscious pricing.',
     tone: 'mist',
     image:
-      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Compact smartphone standing vertically on neutral background',
   },
   {
@@ -76,7 +76,7 @@ export const mobilesCatalog = [
     tagline: 'AI-enhanced camera powerhouse with pen precision.',
     tone: 'cool',
     image:
-      'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Samsung style smartphone with vivid display and slim bezels',
   },
   {
@@ -96,7 +96,7 @@ export const mobilesCatalog = [
     tagline: 'Premium compact Android with smooth daily performance.',
     tone: 'sun',
     image:
-      'https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Modern Android smartphone with bright home screen',
   },
   {
@@ -116,7 +116,7 @@ export const mobilesCatalog = [
     tagline: 'Mid-range value with bright display and long battery.',
     tone: 'mist',
     image:
-      'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&fm=webp&w=1200&q=70',
     imageAlt: 'Android smartphone placed on textured surface',
   },
 ]

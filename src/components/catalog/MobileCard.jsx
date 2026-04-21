@@ -29,6 +29,7 @@ export default function MobileCard({ mobile, index = 0 }) {
           className="phone-photo"
           loading="lazy"
           decoding="async"
+          sizes="(max-width: 640px) 94vw, (max-width: 980px) 46vw, 30vw"
         />
       </div>
       <p className="mobile-brand">{mobile.brand}</p>
